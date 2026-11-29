@@ -1,0 +1,25 @@
+replicaCount: 2
+
+image:
+  repository: 848635215310.dkr.ecr.ap-south-1.amazonaws.com/enterprise-reference-service
+  digest: sha256:0ab6e69d119180f8fd882af241e0e71a95cd06d0575a08ee0464a06894df02fa
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8000
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+probes:
+  liveness:
+    path: /health
+  readiness:
+    path: /ready
