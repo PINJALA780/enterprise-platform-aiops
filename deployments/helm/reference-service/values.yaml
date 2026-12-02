@@ -20,7 +20,7 @@ probes:
   liveness:
     path: /health
   readiness:
-    path: /ready
+    path: /readiness
 
 # KEDA CPU-based autoscaling
 keda:
