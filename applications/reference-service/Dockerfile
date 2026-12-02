@@ -22,6 +22,7 @@ FROM python:3.11-slim AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PYTHONPATH=/install \
+    PATH="/install/bin:${PATH}" \
     APP_ENV=production
 
 WORKDIR /app
