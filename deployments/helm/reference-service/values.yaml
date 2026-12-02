@@ -1,6 +1,6 @@
 image:
   repository: 848635215310.dkr.ecr.ap-south-1.amazonaws.com/enterprise-reference-service
-  digest: sha256:0ab6e69d119180f8fd882af241e0e71a95cd06d0575a08ee0464a06894df02fa
+  digest: sha256:1b52b0c5309598cd643a2cfd77ee9aae5cc284f0f8f7bf6ac58b1f3c905092cf
   pullPolicy: IfNotPresent
 
 service:
