@@ -1,0 +1,4 @@
+site_name: Reference Service
+site_description: Enterprise Platform AIOps FastAPI reference microservice
+nav:
+  - Overview: index.md

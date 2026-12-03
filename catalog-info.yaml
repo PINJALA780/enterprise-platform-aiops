@@ -1,0 +1,48 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: enterprise-platform
+  description: Enterprise Platform Engineering and AIOps ecosystem
+  tags:
+    - platform-engineering
+    - aiops
+spec:
+  owner: guests
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: enterprise-platform-aiops
+  description: Enterprise Platform Engineering and AIOps Platform
+  annotations:
+    github.com/project-slug: PINJALA780/enterprise-platform-aiops
+  tags:
+    - aws
+    - kubernetes
+    - devops
+    - aiops
+spec:
+  type: service
+  lifecycle: production
+  owner: guests
+  system: enterprise-platform
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: reference-service
+    annotations:
+      backstage.io/techdocs-ref: dir:./applications/reference-service
+  description: FastAPI reference microservice managed by Argo CD
+  annotations:
+    argocd/app-name: reference-service
+  tags:
+    - fastapi
+    - kubernetes
+    - gitops
+spec:
+  type: service
+  lifecycle: production
+  owner: user:default/PINJALA780
+  system: enterprise-platform
