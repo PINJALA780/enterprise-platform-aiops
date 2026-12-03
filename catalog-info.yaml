@@ -32,11 +32,10 @@ apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
   name: reference-service
-    annotations:
-      backstage.io/techdocs-ref: dir:./applications/reference-service
   description: FastAPI reference microservice managed by Argo CD
   annotations:
     argocd/app-name: reference-service
+    backstage.io/techdocs-ref: dir:./applications/reference-service
   tags:
     - fastapi
     - kubernetes
@@ -44,5 +43,5 @@ metadata:
 spec:
   type: service
   lifecycle: production
-  owner: user:default/PINJALA780
+  owner: user:default/pinjala780
   system: enterprise-platform
