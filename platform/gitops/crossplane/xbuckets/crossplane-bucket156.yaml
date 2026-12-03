@@ -1,0 +1,13 @@
+apiVersion: platform.example.org/v1alpha1
+kind: XBucket
+metadata:
+  name: crossplane-bucket156
+  labels:
+    app.kubernetes.io/managed-by: backstage
+    environment: dev
+spec:
+  bucketName: crossplane-bucket156
+  region: ap-south-1
+  tags:
+    Environment: dev
+    ManagedBy: Backstage
