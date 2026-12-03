@@ -17,8 +17,7 @@ spec:
       input:
         apiVersion: pt.fn.crossplane.io/v1beta1
         kind: Resources
-        spec:
-          resources:
+        resources:
             - name: s3-bucket
               base:
                 apiVersion: s3.aws.upbound.io/v1beta1
