@@ -1,13 +1,12 @@
 apiVersion: platform.example.org/v1alpha1
 kind: XBucket
 metadata:
-  name: crossplane-bucket156
-  namespace: crossplane-system
+  name: pinjala-platform-demo-2026-12
   labels:
     environment: dev
     app.kubernetes.io/managed-by: backstage
 spec:
-  bucketName: crossplane-bucket156
+  bucketName: pinjala-platform-demo-2026-12
   region: ap-south-1
   tags:
     Environment: dev
