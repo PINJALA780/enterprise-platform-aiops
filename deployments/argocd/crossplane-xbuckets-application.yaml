@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: crossplane-xbuckets
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/PINJALA780/enterprise-platform-aiops.git
+    targetRevision: main
+    path: platform/gitops/crossplane/xbuckets
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: crossplane-system
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true

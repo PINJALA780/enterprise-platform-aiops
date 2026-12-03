@@ -1,0 +1,78 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: crossplane-s3-bucket
+  title: Crossplane S3 Infrastructure
+  description: Request AWS S3 infrastructure through Crossplane and GitOps
+  tags:
+    - aws
+    - crossplane
+    - s3
+    - gitops
+spec:
+  owner: user:default/pinjala780
+  type: infrastructure
+
+  parameters:
+    - title: Infrastructure Details
+      required:
+        - bucketName
+        - region
+      properties:
+        bucketName:
+          title: S3 Bucket Name
+          type: string
+          minLength: 3
+          maxLength: 63
+          pattern: '^[a-z0-9][a-z0-9.-]*[a-z0-9]$'
+        region:
+          title: AWS Region
+          type: string
+          default: ap-south-1
+          enum:
+            - ap-south-1
+            - ap-southeast-1
+            - us-east-1
+        environment:
+          title: Environment
+          type: string
+          default: dev
+          enum:
+            - dev
+            - staging
+            - production
+
+  steps:
+    - id: fetch
+      name: Generate XBucket manifest
+      action: fetch:template
+      input:
+        url: ./content
+        values:
+          bucketName: ${{ parameters.bucketName }}
+          region: ${{ parameters.region }}
+          environment: ${{ parameters.environment }}
+
+    - id: publish
+      name: Create GitHub Pull Request
+      action: publish:github:pull-request
+      input:
+        repoUrl: github.com?owner=PINJALA780&repo=enterprise-platform-aiops
+        branchName: crossplane/${{ parameters.bucketName }}
+        title: "feat(crossplane): request S3 bucket ${{ parameters.bucketName }}"
+        description: |
+          ## Crossplane S3 infrastructure request
+
+          - Bucket: ${{ parameters.bucketName }}
+          - Region: ${{ parameters.region }}
+          - Environment: ${{ parameters.environment }}
+
+          Review this infrastructure request before merging.
+        sourcePath: .
+        targetPath: platform/gitops/crossplane/xbuckets
+        commitMessage: "feat(crossplane): add S3 bucket request"
+
+  output:
+    links:
+      - title: GitHub Pull Request
+        url: ${{ steps.publish.output.pullRequestUrl }}
