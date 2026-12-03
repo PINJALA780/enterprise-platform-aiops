@@ -35,7 +35,7 @@ metadata:
   description: FastAPI reference microservice managed by Argo CD
   annotations:
     argocd/app-name: reference-service
-    backstage.io/techdocs-ref: dir:./applications/reference-service
+    backstage.io/techdocs-ref: dir:./applications/reference-service/techdocs
   tags:
     - fastapi
     - kubernetes
