@@ -1,0 +1,42 @@
+apiVersion: apiextensions.crossplane.io/v2
+kind: CompositeResourceDefinition
+metadata:
+  name: xbuckets.platform.example.org
+spec:
+  scope: Namespaced
+  group: platform.example.org
+  names:
+    kind: XBucket
+    plural: xbuckets
+    singular: xbucket
+    shortNames:
+      - xbkt
+  defaultCompositionRef:
+    name: xbucket-aws-s3
+  defaultCompositionUpdatePolicy: Automatic
+  versions:
+    - name: v1alpha1
+      served: true
+      referenceable: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              properties:
+                bucketName:
+                  type: string
+                  minLength: 3
+                  maxLength: 63
+                  pattern: '^[a-z0-9][a-z0-9.-]*[a-z0-9]$'
+                region:
+                  type: string
+                  minLength: 1
+                  default: ap-south-1
+                tags:
+                  type: object
+                  additionalProperties:
+                    type: string
+              required:
+                - bucketName

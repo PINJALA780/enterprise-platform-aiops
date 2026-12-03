@@ -1,0 +1,41 @@
+apiVersion: apiextensions.crossplane.io/v1
+kind: Composition
+metadata:
+  name: xbucket-aws-s3
+  labels:
+    provider: aws
+    service: s3
+spec:
+  compositeTypeRef:
+    apiVersion: platform.example.org/v1alpha1
+    kind: XBucket
+  mode: Pipeline
+  pipeline:
+    - step: create-s3-bucket
+      functionRef:
+        name: function-patch-and-transform
+      input:
+        apiVersion: pt.fn.crossplane.io/v1beta1
+        kind: Resources
+        spec:
+          resources:
+            - name: s3-bucket
+              base:
+                apiVersion: s3.aws.upbound.io/v1beta1
+                kind: Bucket
+                spec:
+                  deletionPolicy: Orphan
+                  providerConfigRef:
+                    name: default
+                  forProvider:
+                    region: ap-south-1
+              patches:
+                - type: FromCompositeFieldPath
+                  fromFieldPath: spec.bucketName
+                  toFieldPath: metadata.annotations[crossplane.io/external-name]
+                - type: FromCompositeFieldPath
+                  fromFieldPath: spec.region
+                  toFieldPath: spec.forProvider.region
+                - type: FromCompositeFieldPath
+                  fromFieldPath: spec.tags
+                  toFieldPath: spec.forProvider.tags
