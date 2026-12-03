@@ -2,7 +2,6 @@ apiVersion: platform.example.org/v1alpha1
 kind: XBucket
 metadata:
   name: ${{ values.bucketName }}
-  namespace: crossplane-system
   labels:
     environment: ${{ values.environment }}
     app.kubernetes.io/managed-by: backstage

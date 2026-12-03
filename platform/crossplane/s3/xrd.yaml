@@ -3,7 +3,7 @@ kind: CompositeResourceDefinition
 metadata:
   name: xbuckets.platform.example.org
 spec:
-  scope: Namespaced
+  scope: Cluster
   group: platform.example.org
   names:
     kind: XBucket
